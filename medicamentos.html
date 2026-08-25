@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>MediCare | Medicamentos</title>
+
+    <link
+        rel="stylesheet"
+        href="./css/estilos.css"
+    >
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-symbol">
+                M
+            </div>
+
+            <div>
+
+                <strong>
+                    MediCare
+                </strong>
+
+                <span>
+                    Gestión médica
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="sidebar-section-title">
+            GENERAL
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a
+                href="dashboard.html"
+                class="nav-item"
+            >
+                <span class="nav-icon">
+                    DH
+                </span>
+
+                <span>
+                    Dashboard
+                </span>
+            </a>
+
+            <a
+                href="pacientes.html"
+                class="nav-item"
+            >
+                <span class="nav-icon">
+                    PA
+                </span>
+
+                <span>
+                    Pacientes
+                </span>
+            </a>
+
+            <a
+                href="medicos.html"
+                class="nav-item"
+            >
+                <span class="nav-icon">
+                    ME
+                </span>
+
+                <span>
+                    Médicos
+                </span>
+            </a>
+
+            <a
+                href="clinicas.html"
+                class="nav-item"
+            >
+                <span class="nav-icon">
+                    CL
+                </span>
+
+                <span>
+                    Clínicas
+                </span>
+            </a>
+
+            <a
+                href="citas.html"
+                class="nav-item"
+            >
+                <span class="nav-icon">
+                    CI
+                </span>
+
+                <span>
+                    Citas
+                </span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-section-title">
+            ATENCIÓN MÉDICA
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a
+                href="consultas.html"
+                class="nav-item"
+            >
+                <span class="nav-icon">
+                    CO
+                </span>
+
+                <span>
+                    Consultas
+                </span>
+            </a>
+
+            <a
+                href="seguimientos.html"
+                class="nav-item"
+            >
+                <span class="nav-icon">
+                    SE
+                </span>
+
+                <span>
+                    Seguimientos
+                </span>
+            </a>
+
+            <a
+                href="medicamentos.html"
+                class="nav-item active"
+            >
+                <span class="nav-icon">
+                    MD
+                </span>
+
+                <span>
+                    Medicamentos
+                </span>
+            </a>
+
+            <a
+                href="historial.html"
+                class="nav-item"
+            >
+                <span class="nav-icon">
+                    HI
+                </span>
+
+                <span>
+                    Historial médico
+                </span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-section-title">
+            ADMINISTRACIÓN
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a
+                href="usuarios.html"
+                class="nav-item"
+            >
+                <span class="nav-icon">
+                    US
+                </span>
+
+                <span>
+                    Usuarios
+                </span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button
+                type="button"
+                id="logoutButton"
+                class="logout-button"
+            >
+                Cerrar sesión
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- =====================================
+         CONTENIDO PRINCIPAL
+    ====================================== -->
+
+    <main class="main-content">
+
+        <!-- =================================
+             TOPBAR
+        ================================== -->
+
+        <header class="topbar">
+
+            <div>
+
+                <div class="page-breadcrumb">
+                    MediCare / Medicamentos
+                </div>
+
+                <h1 id="medicationsTopbarTitle">
+                    Medicamentos
+                </h1>
+
+            </div>
+
+            <div class="user-profile">
+
+                <div
+                    class="user-avatar"
+                    id="userAvatar"
+                >
+                    US
+                </div>
+
+                <div>
+
+                    <strong id="userName">
+                        Usuario
+                    </strong>
+
+                    <span id="userRole">
+                        Rol
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- =================================
+             CONTENIDO
+        ================================== -->
+
+        <section class="page-content">
+
+            <!-- =================================
+                 CABECERA
+            ================================== -->
+
+            <div class="page-heading-row">
+
+                <div>
+
+                    <span
+                        id="medicationsSectionLabel"
+                        class="section-label"
+                    >
+                        CATÁLOGO MÉDICO
+                    </span>
+
+                    <h2
+                        id="medicationsPageTitle"
+                        class="page-title"
+                    >
+                        Gestión de medicamentos
+                    </h2>
+
+                    <p
+                        id="medicationsPageDescription"
+                        class="page-description"
+                    >
+                        Administra el catálogo y existencia
+                        de medicamentos disponibles.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="newMedicationButton"
+                    class="primary-button"
+                >
+                    Nuevo medicamento
+                </button>
+
+            </div>
+
+            <!-- =================================
+                 RESUMEN
+            ================================== -->
+
+            <div class="medication-summary-grid">
+
+                <div class="medication-summary-card">
+
+                    <span id="totalMedicationsLabel">
+                        Total
+                    </span>
+
+                    <strong id="totalMedications">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="medication-summary-card">
+
+                    <span id="activeMedicationsLabel">
+                        Activos
+                    </span>
+
+                    <strong id="activeMedications">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="medication-summary-card">
+
+                    <span>
+                        Bajo inventario
+                    </span>
+
+                    <strong id="lowStockMedications">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="medication-summary-card">
+
+                    <span>
+                        Sin existencia
+                    </span>
+
+                    <strong id="outOfStockMedications">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <!-- =================================
+                 TABLA
+            ================================== -->
+
+            <div class="content-card">
+
+                <div class="toolbar">
+
+                    <div class="search-wrapper">
+
+                        <label for="searchMedication">
+                            Buscar medicamento
+                        </label>
+
+                        <input
+                            type="text"
+                            id="searchMedication"
+                            placeholder="Nombre, descripción o unidad..."
+                        >
+
+                    </div>
+
+                    <div class="result-count">
+
+                        <span>
+                            Registros:
+                        </span>
+
+                        <strong id="medicationCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table class="professional-table">
+
+                        <thead>
+
+                        <tr>
+
+                            <th>
+                                Medicamento
+                            </th>
+
+                            <th>
+                                Descripción
+                            </th>
+
+                            <th>
+                                Unidad
+                            </th>
+
+                            <th>
+                                Existencia
+                            </th>
+
+                            <th>
+                                Estado
+                            </th>
+
+                            <th>
+                                Acción
+                            </th>
+
+                        </tr>
+
+                        </thead>
+
+                        <tbody id="medicationsTableBody">
+
+                            <tr>
+
+                                <td
+                                    colspan="6"
+                                    style="
+                                        text-align:center;
+                                        padding:35px;
+                                        color:#667085;
+                                    "
+                                >
+                                    Cargando medicamentos...
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- =========================================
+     MODAL NUEVO MEDICAMENTO
+     SOLO ADMINISTRADOR
+========================================= -->
+
+<div
+    id="medicationModal"
+    class="custom-modal"
+    aria-hidden="true"
+>
+
+    <div class="custom-modal-overlay"></div>
+
+    <div class="custom-modal-dialog">
+
+        <div class="custom-modal-header">
+
+            <div>
+
+                <span class="section-label">
+                    NUEVO REGISTRO
+                </span>
+
+                <h3 class="custom-modal-title">
+                    Registrar medicamento
+                </h3>
+
+            </div>
+
+            <button
+                type="button"
+                id="closeMedicationModal"
+                class="custom-modal-close"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="custom-modal-body">
+
+            <div
+                id="medicationFormMessage"
+                class="alert d-none"
+            ></div>
+
+            <form
+                id="medicationForm"
+                class="professional-form"
+            >
+
+                <!-- NOMBRE -->
+
+                <div class="form-field full-width">
+
+                    <label for="medicationName">
+                        Nombre del medicamento
+                    </label>
+
+                    <input
+                        type="text"
+                        id="medicationName"
+                        placeholder="Ej. Paracetamol"
+                        maxlength="150"
+                        required
+                    >
+
+                </div>
+
+                <!-- DESCRIPCIÓN -->
+
+                <div class="form-field full-width">
+
+                    <label for="medicationDescription">
+                        Descripción
+                    </label>
+
+                    <textarea
+                        id="medicationDescription"
+                        rows="3"
+                        maxlength="255"
+                        placeholder="Descripción o información general del medicamento"
+                    ></textarea>
+
+                </div>
+
+                <!-- UNIDAD -->
+
+                <div class="form-field">
+
+                    <label for="medicationUnit">
+                        Unidad de medida
+                    </label>
+
+                    <select
+                        id="medicationUnit"
+                        required
+                    >
+
+                        <option value="">
+                            Seleccionar unidad
+                        </option>
+
+                        <option value="mg">
+                            mg - Miligramos
+                        </option>
+
+                        <option value="g">
+                            g - Gramos
+                        </option>
+
+                        <option value="mcg">
+                            mcg - Microgramos
+                        </option>
+
+                        <option value="mL">
+                            mL - Mililitros
+                        </option>
+
+                        <option value="L">
+                            L - Litros
+                        </option>
+
+                        <option value="UI">
+                            UI - Unidades internacionales
+                        </option>
+
+                        <option value="unidad">
+                            Unidad
+                        </option>
+
+                        <option value="tableta">
+                            Tableta
+                        </option>
+
+                        <option value="capsula">
+                            Cápsula
+                        </option>
+
+                        <option value="gota">
+                            Gota
+                        </option>
+
+                        <option value="aplicacion">
+                            Aplicación
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- EXISTENCIA -->
+
+                <div class="form-field">
+
+                    <label for="medicationStock">
+                        Existencia inicial
+                    </label>
+
+                    <input
+                        type="number"
+                        id="medicationStock"
+                        min="0"
+                        step="1"
+                        value="0"
+                        required
+                    >
+
+                    <span class="field-help">
+                        Cantidad disponible actualmente
+                        en inventario.
+                    </span>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <div class="custom-modal-footer">
+
+            <button
+                type="button"
+                id="cancelMedicationButton"
+                class="secondary-button"
+            >
+                Cancelar
+            </button>
+
+            <button
+                type="submit"
+                form="medicationForm"
+                id="saveMedicationButton"
+                class="primary-button"
+            >
+                Registrar medicamento
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================================
+     MODAL DETALLE
+========================================= -->
+
+<div
+    id="medicationDetailModal"
+    class="custom-modal"
+    aria-hidden="true"
+>
+
+    <div class="custom-modal-overlay"></div>
+
+    <div class="custom-modal-dialog">
+
+        <div class="custom-modal-header">
+
+            <div>
+
+                <span class="section-label">
+                    INFORMACIÓN DEL MEDICAMENTO
+                </span>
+
+                <h3
+                    id="medicationDetailTitle"
+                    class="custom-modal-title"
+                >
+                    Medicamento
+                </h3>
+
+            </div>
+
+            <button
+                type="button"
+                id="closeMedicationDetailModal"
+                class="custom-modal-close"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="custom-modal-body">
+
+            <div
+                id="medicationDetailMessage"
+                class="alert d-none"
+            ></div>
+
+            <div
+                id="medicationDetailContent"
+            ></div>
+
+            <div class="medication-stock-information">
+
+                <span class="section-label">
+                    INVENTARIO
+                </span>
+
+                <h4>
+                    Estado del inventario
+                </h4>
+
+                <p id="medicationStockMessage"></p>
+
+            </div>
+
+        </div>
+
+        <div class="custom-modal-footer">
+
+            <!-- =================================
+                 SOLO ADMINISTRADOR
+            ================================== -->
+
+            <div id="medicationAdminActions">
+
+                <button
+                    type="button"
+                    id="deleteMedicationButton"
+                    class="danger-outline-button"
+                >
+                    Eliminar definitivamente
+                </button>
+
+                <button
+                    type="button"
+                    id="toggleMedicationStatusButton"
+                    class="danger-button"
+                >
+                    Desactivar medicamento
+                </button>
+
+            </div>
+
+            <button
+                type="button"
+                id="closeMedicationDetailButton"
+                class="secondary-button"
+            >
+                Cerrar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="./js/navegacion.js?v=5"></script>
+<script src="./js/api.js?v=13"></script>
+<script src="./js/medicamentos.js?v=20"></script>
+
+</body>
+
+</html>

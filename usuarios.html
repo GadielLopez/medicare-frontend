@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>MediCare | Usuarios</title>
+
+    <link
+        rel="stylesheet"
+        href="./css/estilos.css"
+    >
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- =====================================
+         SIDEBAR
+         navegacion.js lo actualizará
+    ====================================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-symbol">
+                M
+            </div>
+
+            <div>
+
+                <strong>
+                    MediCare
+                </strong>
+
+                <span>
+                    Gestión médica
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <button
+                type="button"
+                id="logoutButton"
+                class="logout-button"
+            >
+                Cerrar sesión
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- =====================================
+         CONTENIDO
+    ====================================== -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+
+                <div class="page-breadcrumb">
+                    MediCare / Usuarios
+                </div>
+
+                <h1>
+                    Usuarios
+                </h1>
+
+            </div>
+
+            <div class="user-profile">
+
+                <div
+                    class="user-avatar"
+                    id="userAvatar"
+                >
+                    US
+                </div>
+
+                <div>
+
+                    <strong id="userName">
+                        Usuario
+                    </strong>
+
+                    <span id="userRole">
+                        Rol
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="page-content">
+
+            <!-- =================================
+                 CABECERA
+            ================================== -->
+
+            <div class="page-heading-row">
+
+                <div>
+
+                    <span class="section-label">
+                        ADMINISTRACIÓN
+                    </span>
+
+                    <h2 class="page-title">
+                        Gestión de usuarios
+                    </h2>
+
+                    <p class="page-description">
+                        Administra cuentas de administradores
+                        y recepcionistas del sistema.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="newUserButton"
+                    class="primary-button"
+                >
+                    Nuevo usuario
+                </button>
+
+            </div>
+
+            <!-- =================================
+                 RESUMEN
+            ================================== -->
+
+            <div class="users-summary-grid">
+
+                <div class="users-summary-card">
+
+                    <span>
+                        Total usuarios
+                    </span>
+
+                    <strong id="totalUsers">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="users-summary-card">
+
+                    <span>
+                        Activos
+                    </span>
+
+                    <strong id="activeUsers">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="users-summary-card">
+
+                    <span>
+                        Administradores
+                    </span>
+
+                    <strong id="adminUsers">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="users-summary-card">
+
+                    <span>
+                        Recepcionistas
+                    </span>
+
+                    <strong id="receptionUsers">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <!-- =================================
+                 TABLA
+            ================================== -->
+
+            <div class="content-card">
+
+                <div class="users-toolbar">
+
+                    <div class="search-wrapper">
+
+                        <label for="searchUser">
+                            Buscar usuario
+                        </label>
+
+                        <input
+                            type="text"
+                            id="searchUser"
+                            placeholder="Nombre, correo o teléfono..."
+                        >
+
+                    </div>
+
+                    <div class="users-filter-field">
+
+                        <label for="filterUserRole">
+                            Rol
+                        </label>
+
+                        <select id="filterUserRole">
+
+                            <option value="">
+                                Todos
+                            </option>
+
+                            <option value="ADMINISTRADOR">
+                                Administrador
+                            </option>
+
+                            <option value="RECEPCIONISTA">
+                                Recepcionista
+                            </option>
+
+                            <option value="MEDICO">
+                                Médico
+                            </option>
+
+                            <option value="PACIENTE">
+                                Paciente
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="users-filter-field">
+
+                        <label for="filterUserStatus">
+                            Estado
+                        </label>
+
+                        <select id="filterUserStatus">
+
+                            <option value="">
+                                Todos
+                            </option>
+
+                            <option value="ACTIVO">
+                                Activos
+                            </option>
+
+                            <option value="INACTIVO">
+                                Inactivos
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="result-count">
+
+                        <span>
+                            Registros:
+                        </span>
+
+                        <strong id="userCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table class="professional-table">
+
+                        <thead>
+
+                        <tr>
+
+                            <th>
+                                Usuario
+                            </th>
+
+                            <th>
+                                Correo
+                            </th>
+
+                            <th>
+                                Teléfono
+                            </th>
+
+                            <th>
+                                Rol
+                            </th>
+
+                            <th>
+                                Estado
+                            </th>
+
+                            <th>
+                                Primer ingreso
+                            </th>
+
+                            <th>
+                                Acción
+                            </th>
+
+                        </tr>
+
+                        </thead>
+
+                        <tbody id="usersTableBody">
+
+                            <tr>
+
+                                <td
+                                    colspan="7"
+                                    style="
+                                        text-align:center;
+                                        padding:40px;
+                                        color:#667085;
+                                    "
+                                >
+                                    Cargando usuarios...
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- =========================================
+     MODAL NUEVO USUARIO
+========================================= -->
+
+<div
+    id="userModal"
+    class="custom-modal"
+    aria-hidden="true"
+>
+
+    <div class="custom-modal-overlay"></div>
+
+    <div class="custom-modal-dialog">
+
+        <div class="custom-modal-header">
+
+            <div>
+
+                <span class="section-label">
+                    NUEVA CUENTA
+                </span>
+
+                <h3 class="custom-modal-title">
+                    Registrar usuario
+                </h3>
+
+            </div>
+
+            <button
+                type="button"
+                id="closeUserModal"
+                class="custom-modal-close"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="custom-modal-body">
+
+            <div
+                id="userFormMessage"
+                class="alert d-none"
+            ></div>
+
+            <form
+                id="userForm"
+                class="professional-form"
+            >
+
+                <!-- NOMBRE -->
+
+                <div class="form-field">
+
+                    <label for="userFirstName">
+                        Nombre
+                    </label>
+
+                    <input
+                        type="text"
+                        id="userFirstName"
+                        maxlength="100"
+                        required
+                    >
+
+                </div>
+
+                <!-- APELLIDO -->
+
+                <div class="form-field">
+
+                    <label for="userLastName">
+                        Apellido
+                    </label>
+
+                    <input
+                        type="text"
+                        id="userLastName"
+                        maxlength="100"
+                        required
+                    >
+
+                </div>
+
+                <!-- CORREO -->
+
+                <div class="form-field full-width">
+
+                    <label for="userEmail">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="userEmail"
+                        maxlength="150"
+                        placeholder="usuario@medicare.com"
+                        required
+                    >
+
+                </div>
+
+                <!-- TELÉFONO -->
+
+                <div class="form-field">
+
+                    <label for="userPhone">
+                        Teléfono
+                    </label>
+
+                    <input
+                        type="text"
+                        id="userPhone"
+                        maxlength="20"
+                        placeholder="55551234"
+                    >
+
+                </div>
+
+                <!-- ROL -->
+
+                <div class="form-field">
+
+                    <label for="userRoleSelect">
+                        Rol
+                    </label>
+
+                    <select
+                        id="userRoleSelect"
+                        required
+                    >
+
+                        <option value="">
+                            Seleccionar rol
+                        </option>
+
+                        <option value="ADMINISTRADOR">
+                            Administrador
+                        </option>
+
+                        <option value="RECEPCIONISTA">
+                            Recepcionista
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- PASSWORD -->
+
+                <div class="form-field full-width">
+
+                    <label for="userPassword">
+                        Contraseña temporal
+                    </label>
+
+                    <input
+                        type="password"
+                        id="userPassword"
+                        minlength="6"
+                        required
+                    >
+
+                    <span class="field-help">
+                        El usuario deberá cambiarla durante
+                        su primer ingreso.
+                    </span>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <div class="custom-modal-footer">
+
+            <button
+                type="button"
+                id="cancelUserButton"
+                class="secondary-button"
+            >
+                Cancelar
+            </button>
+
+            <button
+                type="submit"
+                form="userForm"
+                id="saveUserButton"
+                class="primary-button"
+            >
+                Registrar usuario
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================================
+     MODAL DETALLE USUARIO
+========================================= -->
+
+<div
+    id="userDetailModal"
+    class="custom-modal"
+    aria-hidden="true"
+>
+
+    <div class="custom-modal-overlay"></div>
+
+    <div class="custom-modal-dialog">
+
+        <div class="custom-modal-header">
+
+            <div>
+
+                <span class="section-label">
+                    CUENTA DEL SISTEMA
+                </span>
+
+                <h3
+                    id="userDetailTitle"
+                    class="custom-modal-title"
+                >
+                    Usuario
+                </h3>
+
+            </div>
+
+            <button
+                type="button"
+                id="closeUserDetailModal"
+                class="custom-modal-close"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="custom-modal-body">
+
+            <div
+                id="userDetailMessage"
+                class="alert d-none"
+            ></div>
+
+            <div id="userDetailContent">
+            </div>
+
+        </div>
+
+        <div class="custom-modal-footer">
+
+            <button
+                type="button"
+                id="deleteUserButton"
+                class="danger-outline-button"
+            >
+                Eliminar definitivamente
+            </button>
+
+            <button
+                type="button"
+                id="toggleUserStatusButton"
+                class="danger-button"
+            >
+                Desactivar usuario
+            </button>
+
+            <button
+                type="button"
+                id="closeUserDetailButton"
+                class="secondary-button"
+            >
+                Cerrar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="./js/navegacion.js?v=3"></script>
+<script src="./js/api.js?v=13"></script>
+<script src="./js/usuarios.js?v=13"></script>
+
+</body>
+
+</html>

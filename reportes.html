@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>MediCare | Reportes</title>
+
+    <link
+        rel="stylesheet"
+        href="./css/estilos.css"
+    >
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-symbol">
+                M
+            </div>
+
+            <div>
+
+                <strong>
+                    MediCare
+                </strong>
+
+                <span>
+                    Gestión médica
+                </span>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <!-- =================================
+             TOPBAR
+        ================================== -->
+
+        <header class="topbar">
+
+            <div>
+
+                <div class="page-breadcrumb">
+                    MediCare / Reportes
+                </div>
+
+                <h1>
+                    Reportes
+                </h1>
+
+            </div>
+
+            <div class="user-profile">
+
+                <div
+                    class="user-avatar"
+                    id="userAvatar"
+                >
+                    US
+                </div>
+
+                <div>
+
+                    <strong id="userName">
+                        Usuario
+                    </strong>
+
+                    <span id="userRole">
+                        Rol
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="page-content">
+
+            <!-- =================================
+                 CABECERA
+            ================================== -->
+
+            <div class="page-heading-row">
+
+                <div>
+
+                    <span class="section-label">
+                        INFORMACIÓN CLÍNICA
+                    </span>
+
+                    <h2 class="page-title">
+                        Centro de reportes
+                    </h2>
+
+                    <p class="page-description">
+                        Consulta, filtra e imprime
+                        la información médica del sistema.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- =================================
+                 TABS
+            ================================== -->
+
+            <div class="reports-tabs">
+
+                <button
+                    type="button"
+                    id="medicationsReportTab"
+                    class="report-tab active"
+                >
+                    Medicamentos recetados
+                </button>
+
+                <button
+                    type="button"
+                    id="consultationsReportTab"
+                    class="report-tab"
+                >
+                    Consultas médicas
+                </button>
+
+            </div>
+
+            <!-- =================================
+                 REPORTE MEDICAMENTOS
+            ================================== -->
+
+            <section
+                id="medicationsReportPanel"
+                class="report-panel active"
+            >
+
+                <div class="report-header-card">
+
+                    <div>
+
+                        <span class="section-label">
+                            REPORTE
+                        </span>
+
+                        <h3>
+                            Informe de medicamentos recetados
+                        </h3>
+
+                        <p>
+                            Consulta los medicamentos indicados
+                            a los pacientes y las cantidades entregadas.
+                        </p>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="printMedicationsReportButton"
+                        class="secondary-button"
+                    >
+                        Imprimir / Guardar PDF
+                    </button>
+
+                </div>
+
+                <!-- FILTROS -->
+
+                <div class="content-card report-filter-card">
+
+                    <div class="report-filters medication-report-filters">
+
+                        <div class="form-field">
+
+                            <label for="reportMedication">
+                                Medicamento
+                            </label>
+
+                            <input
+                                type="text"
+                                id="reportMedication"
+                                placeholder="Ej. Paracetamol"
+                            >
+
+                        </div>
+
+                        <div class="form-field">
+
+                            <label for="reportMedicationPatient">
+                                Paciente
+                            </label>
+
+                            <input
+                                type="text"
+                                id="reportMedicationPatient"
+                                placeholder="Nombre del paciente"
+                            >
+
+                        </div>
+
+                        <div class="form-field">
+
+                            <label for="reportDateFrom">
+                                Desde
+                            </label>
+
+                            <input
+                                type="date"
+                                id="reportDateFrom"
+                            >
+
+                        </div>
+
+                        <div class="form-field">
+
+                            <label for="reportDateTo">
+                                Hasta
+                            </label>
+
+                            <input
+                                type="date"
+                                id="reportDateTo"
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <div class="report-filter-actions">
+
+                        <button
+                            type="button"
+                            id="clearMedicationFiltersButton"
+                            class="secondary-button"
+                        >
+                            Limpiar
+                        </button>
+
+                        <button
+                            type="button"
+                            id="applyMedicationFiltersButton"
+                            class="primary-button"
+                        >
+                            Aplicar filtros
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- RESUMEN -->
+
+                <div class="report-summary-grid">
+
+                    <div class="report-summary-card">
+
+                        <span>
+                            Registros
+                        </span>
+
+                        <strong id="medicationReportCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="report-summary-card">
+
+                        <span>
+                            Unidades entregadas
+                        </span>
+
+                        <strong id="medicationQuantityTotal">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="report-summary-card">
+
+                        <span>
+                            Pacientes
+                        </span>
+
+                        <strong id="medicationPatientTotal">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <!-- REPORTE IMPRIMIBLE -->
+
+                <div
+                    id="medicationsPrintableArea"
+                    class="report-print-area"
+                >
+
+                    <div class="report-print-heading">
+
+                        <div>
+
+                            <strong>
+                                MediCare
+                            </strong>
+
+                            <span>
+                                Sistema de Citas Médicas
+                            </span>
+
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Informe de medicamentos recetados
+                            </h3>
+
+                            <span id="medicationsGeneratedAt">
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="content-card">
+
+                        <div class="table-container">
+
+                            <table class="professional-table report-table">
+
+                                <thead>
+
+                                <tr>
+
+                                    <th>Medicamento</th>
+                                    <th>Paciente</th>
+                                    <th>Médico</th>
+                                    <th>Dosis</th>
+                                    <th>Frecuencia</th>
+                                    <th>Duración</th>
+                                    <th>Cantidad</th>
+                                    <th>Fecha</th>
+
+                                </tr>
+
+                                </thead>
+
+                                <tbody id="medicationsReportBody">
+
+                                    <tr>
+
+                                        <td
+                                            colspan="8"
+                                            class="report-loading-cell"
+                                        >
+                                            Cargando reporte...
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- =================================
+                 REPORTE CONSULTAS
+            ================================== -->
+
+            <section
+                id="consultationsReportPanel"
+                class="report-panel"
+            >
+
+                <div class="report-header-card">
+
+                    <div>
+
+                        <span class="section-label">
+                            REPORTE
+                        </span>
+
+                        <h3>
+                            Consulta médica
+                        </h3>
+
+                        <p>
+                            Busca información por ID de consulta
+                            o por nombre del paciente.
+                        </p>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="printConsultationsReportButton"
+                        class="secondary-button"
+                    >
+                        Imprimir / Guardar PDF
+                    </button>
+
+                </div>
+
+                <!-- FILTROS -->
+
+                <div class="content-card report-filter-card">
+
+                    <div class="report-filters consultation-report-filters">
+
+                        <div class="form-field">
+
+                            <label for="reportConsultationId">
+                                ID de consulta
+                            </label>
+
+                            <input
+                                type="number"
+                                id="reportConsultationId"
+                                min="1"
+                                placeholder="Ej. 3"
+                            >
+
+                        </div>
+
+                        <div class="form-field">
+
+                            <label for="reportConsultationPatient">
+                                Nombre del paciente
+                            </label>
+
+                            <input
+                                type="text"
+                                id="reportConsultationPatient"
+                                placeholder="Ej. Juan Perez"
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <div class="report-filter-actions">
+
+                        <button
+                            type="button"
+                            id="clearConsultationFiltersButton"
+                            class="secondary-button"
+                        >
+                            Limpiar
+                        </button>
+
+                        <button
+                            type="button"
+                            id="applyConsultationFiltersButton"
+                            class="primary-button"
+                        >
+                            Buscar consultas
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- RESUMEN -->
+
+                <div class="report-summary-grid report-summary-two">
+
+                    <div class="report-summary-card">
+
+                        <span>
+                            Consultas encontradas
+                        </span>
+
+                        <strong id="consultationReportCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="report-summary-card">
+
+                        <span>
+                            Medicamentos indicados
+                        </span>
+
+                        <strong id="consultationMedicationTotal">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <!-- IMPRESIÓN -->
+
+                <div
+                    id="consultationsPrintableArea"
+                    class="report-print-area"
+                >
+
+                    <div class="report-print-heading">
+
+                        <div>
+
+                            <strong>
+                                MediCare
+                            </strong>
+
+                            <span>
+                                Sistema de Citas Médicas
+                            </span>
+
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Reporte de consultas médicas
+                            </h3>
+
+                            <span id="consultationsGeneratedAt">
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div
+                        id="consultationsReportContainer"
+                        class="report-consultations-container"
+                    >
+
+                        <div class="report-empty-state">
+                            Cargando consultas...
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="./js/navegacion.js?v=4"></script>
+<script src="./js/api.js?v=13"></script>
+<script src="./js/reportes.js?v=1"></script>
+
+</body>
+
+</html>

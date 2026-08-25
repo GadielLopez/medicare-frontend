@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>MediCare | Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="./css/estilos.css"
+    >
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- =====================================
+         SIDEBAR
+         navegacion.js lo genera según el rol
+    ====================================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-symbol">
+                M
+            </div>
+
+            <div>
+
+                <strong>
+                    MediCare
+                </strong>
+
+                <span>
+                    Gestión médica
+                </span>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- =====================================
+         CONTENIDO PRINCIPAL
+    ====================================== -->
+
+    <main class="main-content">
+
+        <!-- =================================
+             TOPBAR
+        ================================== -->
+
+        <header class="topbar">
+
+            <div>
+
+                <div
+                    id="dashboardBreadcrumb"
+                    class="page-breadcrumb"
+                >
+                    MediCare / Dashboard
+                </div>
+
+                <h1 id="dashboardTopbarTitle">
+                    Dashboard
+                </h1>
+
+            </div>
+
+            <div class="user-profile">
+
+                <div
+                    id="userAvatar"
+                    class="user-avatar"
+                >
+                    US
+                </div>
+
+                <div>
+
+                    <strong id="userName">
+                        Usuario
+                    </strong>
+
+                    <span id="userRole">
+                        Rol
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- =================================
+             CONTENIDO
+        ================================== -->
+
+        <section class="page-content">
+
+            <!-- =================================
+                 BIENVENIDA
+            ================================== -->
+
+            <div class="dashboard-welcome-card">
+
+                <div>
+
+                    <span
+                        id="dashboardSectionLabel"
+                        class="section-label"
+                    >
+                        PANEL PRINCIPAL
+                    </span>
+
+                    <h2 id="welcomeText">
+                        Bienvenido
+                    </h2>
+
+                    <p id="welcomeDescription">
+                        Consulta el resumen operativo
+                        del sistema médico.
+                    </p>
+
+                </div>
+
+                <div
+                    id="dashboardRoleBadge"
+                    class="dashboard-role-badge"
+                >
+                    Usuario
+                </div>
+
+            </div>
+
+            <!-- =================================
+                 ESTADÍSTICAS
+            ================================== -->
+
+            <div
+                id="dashboardStats"
+                class="dashboard-stats-grid"
+            >
+
+                <div class="dashboard-stat-card loading-dashboard-card">
+
+                    <span>
+                        Cargando
+                    </span>
+
+                    <strong>
+                        —
+                    </strong>
+
+                </div>
+
+                <div class="dashboard-stat-card loading-dashboard-card">
+
+                    <span>
+                        Cargando
+                    </span>
+
+                    <strong>
+                        —
+                    </strong>
+
+                </div>
+
+                <div class="dashboard-stat-card loading-dashboard-card">
+
+                    <span>
+                        Cargando
+                    </span>
+
+                    <strong>
+                        —
+                    </strong>
+
+                </div>
+
+                <div class="dashboard-stat-card loading-dashboard-card">
+
+                    <span>
+                        Cargando
+                    </span>
+
+                    <strong>
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <!-- =================================
+                 CUERPO
+            ================================== -->
+
+            <div class="dashboard-main-grid">
+
+                <!-- =============================
+                     COLUMNA PRINCIPAL
+                ============================== -->
+
+                <div class="content-card">
+
+                    <div class="content-card-header">
+
+                        <div>
+
+                            <span
+                                id="appointmentsSectionLabel"
+                                class="section-label"
+                            >
+                                AGENDA
+                            </span>
+
+                            <h3 id="appointmentsSectionTitle">
+                                Próximas citas
+                            </h3>
+
+                        </div>
+
+                        <a
+                            href="citas.html"
+                            id="viewAppointmentsButton"
+                            class="secondary-button"
+                        >
+                            Ver agenda
+                        </a>
+
+                    </div>
+
+                    <div
+                        id="citasContainer"
+                        class="dashboard-appointments-list"
+                    >
+
+                        <div class="loading-state">
+                            Cargando información...
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- =============================
+                     COLUMNA SECUNDARIA
+                ============================== -->
+
+                <div class="dashboard-side-column">
+
+                    <!-- ACCESOS RÁPIDOS -->
+
+                    <div class="content-card">
+
+                        <div class="content-card-header">
+
+                            <div>
+
+                                <span class="section-label">
+                                    NAVEGACIÓN
+                                </span>
+
+                                <h3>
+                                    Accesos rápidos
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                        <div
+                            id="dashboardQuickActions"
+                            class="dashboard-quick-actions"
+                        >
+                        </div>
+
+                    </div>
+
+                    <!-- INFORMACIÓN EXTRA -->
+
+                    <div
+                        id="dashboardExtraCard"
+                        class="content-card"
+                    >
+
+                        <div class="loading-state">
+                            Cargando resumen...
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- =================================
+                 MENSAJE
+            ================================== -->
+
+            <div
+                id="dashboardMessage"
+                class="alert d-none"
+            ></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="./js/navegacion.js?v=5"></script>
+<script src="./js/api.js?v=13"></script>
+<script src="./js/dashboard.js?v=20"></script>
+
+</body>
+
+</html>

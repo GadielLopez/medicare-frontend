@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>MediCare | Historial médico</title>
+
+    <link
+        rel="stylesheet"
+        href="./css/estilos.css"
+    >
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- =====================================
+         SIDEBAR
+         navegacion.js lo construye
+    ====================================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-symbol">
+                M
+            </div>
+
+            <div>
+
+                <strong>
+                    MediCare
+                </strong>
+
+                <span>
+                    Gestión médica
+                </span>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- =====================================
+         CONTENIDO
+    ====================================== -->
+
+    <main class="main-content">
+
+        <!-- =================================
+             TOPBAR
+        ================================== -->
+
+        <header class="topbar">
+
+            <div>
+
+                <div
+                    id="historyBreadcrumb"
+                    class="page-breadcrumb"
+                >
+                    MediCare / Historial médico
+                </div>
+
+                <h1 id="historyTopbarTitle">
+                    Historial médico
+                </h1>
+
+            </div>
+
+            <div class="user-profile">
+
+                <div
+                    class="user-avatar"
+                    id="userAvatar"
+                >
+                    US
+                </div>
+
+                <div>
+
+                    <strong id="userName">
+                        Usuario
+                    </strong>
+
+                    <span id="userRole">
+                        Rol
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- =================================
+             PÁGINA
+        ================================== -->
+
+        <section class="page-content">
+
+            <!-- =================================
+                 TÍTULO
+            ================================== -->
+
+            <div class="page-heading-row">
+
+                <div>
+
+                    <span class="section-label">
+                        EXPEDIENTE CLÍNICO
+                    </span>
+
+                    <h2
+                        id="historyPageTitle"
+                        class="page-title"
+                    >
+                        Consulta de historial
+                    </h2>
+
+                    <p
+                        id="historyPageDescription"
+                        class="page-description"
+                    >
+                        Consulta las atenciones,
+                        diagnósticos, medicamentos y
+                        seguimientos de cada paciente.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- =================================
+                 SELECTOR
+
+                 Paciente:
+                 se oculta completamente.
+
+                 Médico:
+                 muestra pacientes atendidos.
+
+                 Admin / Recepción:
+                 muestra todos.
+            ================================== -->
+
+            <div
+                id="historySelectorCard"
+                class="content-card history-selector-card"
+            >
+
+                <div class="history-selector-content">
+
+                    <div>
+
+                        <span
+                            id="historySelectorLabel"
+                            class="section-label"
+                        >
+                            PACIENTE
+                        </span>
+
+                        <h3 id="historySelectorTitle">
+                            Selecciona un paciente
+                        </h3>
+
+                        <p id="historySelectorDescription">
+                            El historial se cargará automáticamente.
+                        </p>
+
+                    </div>
+
+                    <div class="history-patient-select">
+
+                        <label
+                            id="historyPatientLabel"
+                            for="historyPatient"
+                        >
+                            Paciente registrado
+                        </label>
+
+                        <select id="historyPatient">
+
+                            <option value="">
+                                Seleccionar paciente
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- =================================
+                 ESTADO INICIAL
+            ================================== -->
+
+            <div
+                id="historyEmptyState"
+                class="history-empty-state"
+            >
+
+                <div class="history-empty-symbol">
+                    HI
+                </div>
+
+                <h3>
+                    Selecciona un paciente
+                </h3>
+
+                <p>
+                    Aquí aparecerá su expediente
+                    clínico completo.
+                </p>
+
+            </div>
+
+            <!-- =================================
+                 HISTORIAL
+            ================================== -->
+
+            <div
+                id="historyContent"
+                class="history-content d-none"
+            >
+
+                <!-- PERFIL -->
+
+                <div
+                    id="patientProfileCard"
+                    class="history-profile-card"
+                ></div>
+
+                <!-- =================================
+                     RESUMEN
+                ================================== -->
+
+                <div class="history-summary-grid">
+
+                    <div class="history-summary-card">
+
+                        <span>
+                            Consultas
+                        </span>
+
+                        <strong id="historyConsultationCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="history-summary-card">
+
+                        <span>
+                            Seguimientos
+                        </span>
+
+                        <strong id="historyFollowupCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="history-summary-card">
+
+                        <span>
+                            Medicamentos indicados
+                        </span>
+
+                        <strong id="historyMedicationCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <!-- =================================
+                     CONSULTAS
+                ================================== -->
+
+                <div class="content-card history-section-card">
+
+                    <div class="history-section-header">
+
+                        <div>
+
+                            <span class="section-label">
+                                ATENCIONES
+                            </span>
+
+                            <h3>
+                                Consultas médicas
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <div
+                        id="consultationsContainer"
+                        class="history-timeline"
+                    ></div>
+
+                </div>
+
+                <!-- =================================
+                     SEGUIMIENTOS
+                ================================== -->
+
+                <div class="content-card history-section-card">
+
+                    <div class="history-section-header">
+
+                        <div>
+
+                            <span class="section-label">
+                                CONTROL MÉDICO
+                            </span>
+
+                            <h3>
+                                Seguimientos
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <div
+                        id="followupsContainer"
+                        class="followups-grid"
+                    ></div>
+
+                </div>
+
+            </div>
+
+            <!-- =================================
+                 MENSAJES
+            ================================== -->
+
+            <div
+                id="historyMessage"
+                class="alert d-none"
+            ></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="./js/navegacion.js?v=5"></script>
+<script src="./js/api.js?v=13"></script>
+<script src="./js/historial.js?v=12"></script>
+
+</body>
+
+</html>

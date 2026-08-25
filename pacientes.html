@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>MediCare | Pacientes</title>
+
+    <link
+        rel="stylesheet"
+        href="css/estilos.css"
+    >
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-symbol">
+                M
+            </div>
+
+            <div>
+                <strong>MediCare</strong>
+                <span>Gestión médica</span>
+            </div>
+
+        </div>
+
+        <div class="sidebar-section-title">
+            GENERAL
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">DH</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="pacientes.html" class="nav-item active">
+                <span class="nav-icon">PA</span>
+                <span>Pacientes</span>
+            </a>
+
+            <a href="medicos.html" class="nav-item">
+                <span class="nav-icon">ME</span>
+                <span>Médicos</span>
+            </a>
+
+            <a href="clinicas.html" class="nav-item">
+                <span class="nav-icon">CL</span>
+                <span>Clínicas</span>
+            </a>
+
+            <a href="citas.html" class="nav-item">
+                <span class="nav-icon">CI</span>
+                <span>Citas</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-section-title">
+            ATENCIÓN MÉDICA
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="consultas.html" class="nav-item">
+                <span class="nav-icon">CO</span>
+                <span>Consultas</span>
+            </a>
+
+            <a href="medicamentos.html" class="nav-item">
+                <span class="nav-icon">MD</span>
+                <span>Medicamentos</span>
+            </a>
+
+            <a href="historial.html" class="nav-item">
+                <span class="nav-icon">HI</span>
+                <span>Historial médico</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-section-title">
+            ADMINISTRACIÓN
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="usuarios.html" class="nav-item">
+                <span class="nav-icon">US</span>
+                <span>Usuarios</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button
+                id="logoutButton"
+                class="logout-button"
+            >
+                Cerrar sesión
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- =========================
+         CONTENIDO PRINCIPAL
+    ========================== -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+
+                <div class="page-breadcrumb">
+                    MediCare / Pacientes
+                </div>
+
+                <h1>
+                    Pacientes
+                </h1>
+
+            </div>
+
+            <div class="user-profile">
+
+                <div
+                    class="user-avatar"
+                    id="userAvatar"
+                >
+                    US
+                </div>
+
+                <div>
+
+                    <strong id="userName">
+                        Usuario
+                    </strong>
+
+                    <span id="userRole">
+                        Rol
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-heading-row">
+
+                <div>
+
+                    <span class="section-label">
+                        REGISTRO Y CONSULTA
+                    </span>
+
+                    <h2 class="page-title">
+                        Gestión de pacientes
+                    </h2>
+
+                    <p class="page-description">
+                        Consulta, registra y administra
+                        la información de los pacientes.
+                    </p>
+
+                </div>
+
+                <button
+                    id="newPatientButton"
+                    type="button"
+                    class="primary-button"
+                >
+                    Nuevo paciente
+                </button>
+
+            </div>
+
+            <div class="content-card">
+
+                <div class="toolbar">
+
+                    <div class="search-wrapper">
+
+                        <label for="searchPatient">
+                            Buscar paciente
+                        </label>
+
+                        <input
+                            type="text"
+                            id="searchPatient"
+                            placeholder="Nombre, código o correo..."
+                        >
+
+                    </div>
+
+                    <div class="result-count">
+
+                        <span>
+                            Registros:
+                        </span>
+
+                        <strong id="patientCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div
+                    id="patientMessage"
+                    class="alert d-none"
+                ></div>
+
+                <div class="table-container">
+
+                    <table class="professional-table">
+
+                        <thead>
+
+                        <tr>
+
+                            <th>
+                                Código
+                            </th>
+
+                            <th>
+                                Paciente
+                            </th>
+
+                            <th>
+                                Correo
+                            </th>
+
+                            <th>
+                                Teléfono
+                            </th>
+
+                            <th>
+                                Fecha nacimiento
+                            </th>
+
+                            <th>
+                                Estado
+                            </th>
+
+                            <th>
+                                Acción
+                            </th>
+
+                        </tr>
+
+                        </thead>
+
+                        <tbody
+                            id="patientsTableBody"
+                        >
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- =========================================
+     MODAL PERSONALIZADO
+========================================= -->
+
+<div
+    id="patientModal"
+    class="custom-modal"
+    aria-hidden="true"
+>
+
+    <div class="custom-modal-overlay"></div>
+
+    <div class="custom-modal-dialog">
+
+        <div class="custom-modal-header">
+
+            <div>
+
+                <span class="section-label">
+                    NUEVO REGISTRO
+                </span>
+
+                <h3 class="custom-modal-title">
+                    Registrar paciente
+                </h3>
+
+            </div>
+
+            <button
+                type="button"
+                id="closePatientModal"
+                class="custom-modal-close"
+                aria-label="Cerrar"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="custom-modal-body">
+
+            <div
+                id="formMessage"
+                class="alert d-none"
+            ></div>
+
+            <form
+                id="patientForm"
+                class="professional-form"
+            >
+
+                <div class="form-field">
+
+                    <label for="nombre">
+                        Nombre
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nombre"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-field">
+
+                    <label for="apellido">
+                        Apellido
+                    </label>
+
+                    <input
+                        type="text"
+                        id="apellido"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-field">
+
+                    <label for="correoPaciente">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="correoPaciente"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-field">
+
+                    <label for="telefonoPaciente">
+                        Teléfono
+                    </label>
+
+                    <input
+                        type="text"
+                        id="telefonoPaciente"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-field">
+
+                    <label for="fechaNacimiento">
+                        Fecha de nacimiento
+                    </label>
+
+                    <input
+                        type="date"
+                        id="fechaNacimiento"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-field">
+
+                    <label for="direccion">
+                        Dirección
+                    </label>
+
+                    <input
+                        type="text"
+                        id="direccion"
+                    >
+
+                </div>
+
+                <div class="form-field">
+
+                    <label for="contactoEmergencia">
+                        Contacto de emergencia
+                    </label>
+
+                    <input
+                        type="text"
+                        id="contactoEmergencia"
+                    >
+
+                </div>
+
+                <div class="form-field">
+
+                    <label for="telefonoEmergencia">
+                        Teléfono de emergencia
+                    </label>
+
+                    <input
+                        type="text"
+                        id="telefonoEmergencia"
+                    >
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <div class="custom-modal-footer">
+
+            <button
+                type="button"
+                id="cancelPatientButton"
+                class="secondary-button"
+            >
+                Cancelar
+            </button>
+
+            <button
+                type="submit"
+                form="patientForm"
+                id="savePatientButton"
+                class="primary-button"
+            >
+                Registrar paciente
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="./js/navegacion.js?v=1"></script>
+<script src="js/api.js"></script>
+<script src="js/pacientes.js"></script>
+
+</body>
+
+</html>

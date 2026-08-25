@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>MediCare | Citas</title>
+
+    <link
+        rel="stylesheet"
+        href="./css/estilos.css"
+    >
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-symbol">
+                M
+            </div>
+
+            <div>
+                <strong>MediCare</strong>
+                <span>Gestión médica</span>
+            </div>
+
+        </div>
+
+        <div class="sidebar-section-title">
+            GENERAL
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">DH</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="pacientes.html" class="nav-item">
+                <span class="nav-icon">PA</span>
+                <span>Pacientes</span>
+            </a>
+
+            <a href="medicos.html" class="nav-item">
+                <span class="nav-icon">ME</span>
+                <span>Médicos</span>
+            </a>
+
+            <a href="clinicas.html" class="nav-item">
+                <span class="nav-icon">CL</span>
+                <span>Clínicas</span>
+            </a>
+
+            <a href="citas.html" class="nav-item active">
+                <span class="nav-icon">CI</span>
+                <span>Citas</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-section-title">
+            ATENCIÓN MÉDICA
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="consultas.html" class="nav-item">
+                <span class="nav-icon">CO</span>
+                <span>Consultas</span>
+            </a>
+
+            <a href="medicamentos.html" class="nav-item">
+                <span class="nav-icon">MD</span>
+                <span>Medicamentos</span>
+            </a>
+
+            <a href="historial.html" class="nav-item">
+                <span class="nav-icon">HI</span>
+                <span>Historial médico</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-section-title">
+            ADMINISTRACIÓN
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="usuarios.html" class="nav-item">
+                <span class="nav-icon">US</span>
+                <span>Usuarios</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button
+                type="button"
+                id="logoutButton"
+                class="logout-button"
+            >
+                Cerrar sesión
+            </button>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+
+                <div class="page-breadcrumb">
+                    MediCare / Citas
+                </div>
+
+                <h1>
+                    Citas médicas
+                </h1>
+
+            </div>
+
+            <div class="user-profile">
+
+                <div
+                    class="user-avatar"
+                    id="userAvatar"
+                >
+                    US
+                </div>
+
+                <div>
+
+                    <strong id="userName">
+                        Usuario
+                    </strong>
+
+                    <span id="userRole">
+                        Rol
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-heading-row">
+
+                <div>
+
+                    <span class="section-label">
+                        AGENDA MÉDICA
+                    </span>
+
+                    <h2 class="page-title">
+                        Gestión de citas
+                    </h2>
+
+                    <p class="page-description">
+                        Programa, consulta y administra
+                        las citas médicas del sistema.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="newAppointmentButton"
+                    class="primary-button"
+                >
+                    Nueva cita
+                </button>
+
+            </div>
+
+            <div class="appointment-summary-grid">
+
+                <div class="appointment-summary-card">
+
+                    <span>Total</span>
+
+                    <strong id="totalAppointments">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="appointment-summary-card">
+
+                    <span>Programadas</span>
+
+                    <strong id="scheduledAppointments">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="appointment-summary-card">
+
+                    <span>Confirmadas</span>
+
+                    <strong id="confirmedAppointments">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="appointment-summary-card">
+
+                    <span>Atendidas</span>
+
+                    <strong id="completedAppointments">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <div class="content-card">
+
+                <div class="toolbar appointments-toolbar">
+
+                    <div class="search-wrapper">
+
+                        <label for="searchAppointment">
+                            Buscar cita
+                        </label>
+
+                        <input
+                            type="text"
+                            id="searchAppointment"
+                            placeholder="Paciente, médico, clínica o código..."
+                        >
+
+                    </div>
+
+                    <div class="appointment-filter">
+
+                        <label for="statusFilter">
+                            Estado
+                        </label>
+
+                        <select id="statusFilter">
+
+                            <option value="">
+                                Todos
+                            </option>
+
+                            <option value="PROGRAMADA">
+                                Programada
+                            </option>
+
+                            <option value="CONFIRMADA">
+                                Confirmada
+                            </option>
+
+                            <option value="ATENDIDA">
+                                Atendida
+                            </option>
+
+                            <option value="CANCELADA">
+                                Cancelada
+                            </option>
+
+                            <option value="NO_ASISTIO">
+                                No asistió
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="result-count">
+
+                        <span>
+                            Registros:
+                        </span>
+
+                        <strong id="appointmentCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table class="professional-table">
+
+                        <thead>
+
+                        <tr>
+
+                            <th>Código</th>
+                            <th>Paciente</th>
+                            <th>Médico</th>
+                            <th>Clínica</th>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+
+                        </tr>
+
+                        </thead>
+
+                        <tbody id="appointmentsTableBody">
+
+                            <tr>
+
+                                <td
+                                    colspan="8"
+                                    style="
+                                        text-align:center;
+                                        padding:35px;
+                                        color:#667085;
+                                    "
+                                >
+                                    Cargando citas...
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- NUEVA CITA -->
+
+<div
+    id="appointmentModal"
+    class="custom-modal"
+    aria-hidden="true"
+>
+
+    <div class="custom-modal-overlay"></div>
+
+    <div class="custom-modal-dialog">
+
+        <div class="custom-modal-header">
+
+            <div>
+
+                <span class="section-label">
+                    NUEVO REGISTRO
+                </span>
+
+                <h3 class="custom-modal-title">
+                    Programar cita médica
+                </h3>
+
+            </div>
+
+            <button
+                type="button"
+                id="closeAppointmentModal"
+                class="custom-modal-close"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="custom-modal-body">
+
+            <div
+                id="appointmentFormMessage"
+                class="alert d-none"
+            ></div>
+
+            <form
+                id="appointmentForm"
+                class="professional-form"
+            >
+
+                <div class="form-field">
+
+                    <label for="appointmentPatient">
+                        Paciente
+                    </label>
+
+                    <select
+                        id="appointmentPatient"
+                        required
+                    ></select>
+
+                </div>
+
+                <div class="form-field">
+
+                    <label for="appointmentDoctor">
+                        Médico
+                    </label>
+
+                    <select
+                        id="appointmentDoctor"
+                        required
+                    ></select>
+
+                </div>
+
+                <div class="form-field full-width">
+
+                    <label for="appointmentClinic">
+                        Clínica
+                    </label>
+
+                    <select
+                        id="appointmentClinic"
+                        required
+                        disabled
+                    ></select>
+
+                    <span class="field-help">
+                        Las clínicas disponibles dependen
+                        del médico seleccionado.
+                    </span>
+
+                </div>
+
+                <div class="form-field">
+
+                    <label for="appointmentDate">
+                        Fecha
+                    </label>
+
+                    <input
+                        type="date"
+                        id="appointmentDate"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-field">
+
+                    <label for="appointmentTime">
+                        Hora
+                    </label>
+
+                    <input
+                        type="time"
+                        id="appointmentTime"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-field full-width">
+
+                    <div
+                        id="availabilityBox"
+                        class="availability-box neutral"
+                    >
+                        Selecciona médico, fecha y hora
+                        para verificar disponibilidad.
+                    </div>
+
+                </div>
+
+                <div class="form-field full-width">
+
+                    <label for="appointmentReason">
+                        Motivo
+                    </label>
+
+                    <textarea
+                        id="appointmentReason"
+                        rows="4"
+                        maxlength="255"
+                        placeholder="Motivo de la consulta"
+                    ></textarea>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <div class="custom-modal-footer">
+
+            <button
+                type="button"
+                id="cancelAppointmentButton"
+                class="secondary-button"
+            >
+                Cancelar
+            </button>
+
+            <button
+                type="submit"
+                form="appointmentForm"
+                id="saveAppointmentButton"
+                class="primary-button"
+            >
+                Programar cita
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- DETALLE DE CITA -->
+
+<div
+    id="appointmentDetailModal"
+    class="custom-modal"
+    aria-hidden="true"
+>
+
+    <div class="custom-modal-overlay"></div>
+
+    <div class="custom-modal-dialog">
+
+        <div class="custom-modal-header">
+
+            <div>
+
+                <span class="section-label">
+                    DETALLE DE CITA
+                </span>
+
+                <h3
+                    id="appointmentDetailTitle"
+                    class="custom-modal-title"
+                >
+                    Cita
+                </h3>
+
+            </div>
+
+            <button
+                type="button"
+                id="closeAppointmentDetailModal"
+                class="custom-modal-close"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="custom-modal-body">
+
+            <div
+                id="appointmentDetailMessage"
+                class="alert d-none"
+            ></div>
+
+            <div
+                id="appointmentDetailContent"
+            ></div>
+
+            <div
+                id="appointmentActions"
+                class="appointment-action-section"
+            ></div>
+
+        </div>
+
+        <div class="custom-modal-footer">
+
+            <button
+                type="button"
+                id="deleteAppointmentButton"
+                class="danger-outline-button"
+            >
+                Eliminar definitivamente
+            </button>
+
+            <button
+                type="button"
+                id="closeAppointmentDetailButton"
+                class="secondary-button"
+            >
+                Cerrar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="./js/navegacion.js?v=1"></script>
+<script src="./js/api.js?v=5"></script>
+<script src="./js/citas.js?v=5"></script>
+
+</body>
+
+</html>

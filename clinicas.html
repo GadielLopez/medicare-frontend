@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>MediCare | Clínicas</title>
+
+    <link
+        rel="stylesheet"
+        href="css/estilos.css"
+    >
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-symbol">
+                M
+            </div>
+
+            <div>
+                <strong>MediCare</strong>
+                <span>Gestión médica</span>
+            </div>
+
+        </div>
+
+        <div class="sidebar-section-title">
+            GENERAL
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">DH</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="pacientes.html" class="nav-item">
+                <span class="nav-icon">PA</span>
+                <span>Pacientes</span>
+            </a>
+
+            <a href="medicos.html" class="nav-item">
+                <span class="nav-icon">ME</span>
+                <span>Médicos</span>
+            </a>
+
+            <a href="clinicas.html" class="nav-item active">
+                <span class="nav-icon">CL</span>
+                <span>Clínicas</span>
+            </a>
+
+            <a href="citas.html" class="nav-item">
+                <span class="nav-icon">CI</span>
+                <span>Citas</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-section-title">
+            ATENCIÓN MÉDICA
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="consultas.html" class="nav-item">
+                <span class="nav-icon">CO</span>
+                <span>Consultas</span>
+            </a>
+
+            <a href="medicamentos.html" class="nav-item">
+                <span class="nav-icon">MD</span>
+                <span>Medicamentos</span>
+            </a>
+
+            <a href="historial.html" class="nav-item">
+                <span class="nav-icon">HI</span>
+                <span>Historial médico</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-section-title">
+            ADMINISTRACIÓN
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="usuarios.html" class="nav-item">
+                <span class="nav-icon">US</span>
+                <span>Usuarios</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button
+                id="logoutButton"
+                class="logout-button"
+            >
+                Cerrar sesión
+            </button>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+
+                <div class="page-breadcrumb">
+                    MediCare / Clínicas
+                </div>
+
+                <h1>
+                    Clínicas
+                </h1>
+
+            </div>
+
+            <div class="user-profile">
+
+                <div
+                    class="user-avatar"
+                    id="userAvatar"
+                >
+                    US
+                </div>
+
+                <div>
+
+                    <strong id="userName">
+                        Usuario
+                    </strong>
+
+                    <span id="userRole">
+                        Rol
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-heading-row">
+
+                <div>
+
+                    <span class="section-label">
+                        CENTROS DE ATENCIÓN
+                    </span>
+
+                    <h2 class="page-title">
+                        Gestión de clínicas
+                    </h2>
+
+                    <p class="page-description">
+                        Administra las clínicas y sus
+                        ubicaciones de atención.
+                    </p>
+
+                </div>
+
+                <button
+                    id="newClinicButton"
+                    type="button"
+                    class="primary-button"
+                >
+                    Nueva clínica
+                </button>
+
+            </div>
+
+            <div
+                id="clinicsGrid"
+                class="clinic-cards-grid"
+            >
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- ===========================
+     MODAL NUEVA CLÍNICA
+=========================== -->
+
+<div
+    id="clinicModal"
+    class="custom-modal"
+    aria-hidden="true"
+>
+
+    <div class="custom-modal-overlay"></div>
+
+    <div class="custom-modal-dialog">
+
+        <div class="custom-modal-header">
+
+            <div>
+
+                <span class="section-label">
+                    NUEVO REGISTRO
+                </span>
+
+                <h3 class="custom-modal-title">
+                    Registrar clínica
+                </h3>
+
+            </div>
+
+            <button
+                type="button"
+                id="closeClinicModal"
+                class="custom-modal-close"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="custom-modal-body">
+
+            <div
+                id="clinicFormMessage"
+                class="alert d-none"
+            ></div>
+
+            <form
+                id="clinicForm"
+                class="professional-form"
+            >
+
+                <div class="form-field full-width">
+
+                    <label for="clinicNombre">
+                        Nombre de la clínica
+                    </label>
+
+                    <input
+                        type="text"
+                        id="clinicNombre"
+                        placeholder="Ej. Clínica Médica Centro"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-field full-width">
+
+                    <label for="clinicDireccion">
+                        Dirección
+                    </label>
+
+                    <input
+                        type="text"
+                        id="clinicDireccion"
+                        placeholder="Dirección completa"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-field">
+
+                    <label for="clinicTelefono">
+                        Teléfono
+                    </label>
+
+                    <input
+                        type="text"
+                        id="clinicTelefono"
+                    >
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <div class="custom-modal-footer">
+
+            <button
+                type="button"
+                id="cancelClinicButton"
+                class="secondary-button"
+            >
+                Cancelar
+            </button>
+
+            <button
+                type="submit"
+                form="clinicForm"
+                id="saveClinicButton"
+                class="primary-button"
+            >
+                Registrar clínica
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="./js/navegacion.js?v=1"></script>
+<script src="js/api.js"></script>
+<script src="js/clinicas.js"></script>
+
+</body>
+
+</html>
