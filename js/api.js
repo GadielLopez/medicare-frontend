@@ -1,6 +1,5 @@
 const API_BASE_URL =
-    "http://localhost:8080/api";
-
+    "https://medicare-backend-production-7b85.up.railway.app/api";
 /* =========================================
    OBTENER TOKEN
 ========================================= */
